@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@theme {
+  --color-blush: #f6dcdf; --color-blush-soft: #fbeef0; --color-ivory: #fdf8f1; --color-gold: #b8924a; --color-gold-light: #dcc084;
+  --color-burgundy: #7a1f3d; --color-mauve: #9d7285; --color-plum: #3a162c;
+  --font-serif: "Cormorant Garamond", Georgia, serif; --font-sans: "Jost", system-ui, sans-serif;
+}
+body { background: var(--color-ivory); color: var(--color-plum); font-family: var(--font-sans); }
+h1,h2,h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 6vw, 3.6rem); } h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); } h3 { font-size: 1.3rem; }
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-4; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-full bg-burgundy px-6 text-sm tracking-wide text-ivory transition hover:bg-plum disabled:opacity-45 disabled:cursor-not-allowed; }
+  .btn-line { @apply inline-flex min-h-12 items-center justify-center rounded-full border border-gold px-6 text-sm tracking-wide text-burgundy transition hover:bg-blush-soft disabled:opacity-45; }
+  .field { @apply w-full min-h-12 rounded-xl border border-gold-light bg-white px-4 py-2 text-base text-plum; }
+  .lbl { @apply block text-sm text-mauve mb-1; }
+  .card { @apply rounded-2xl border border-blush bg-white p-4; }
+  .err { @apply rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800; }
+  .ok { @apply rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800; }
+  .rule { @apply mx-auto my-3 h-px w-28 bg-gold; }
+  .tbl { @apply w-full text-sm [&_td]:border-t [&_td]:border-blush [&_td]:p-2 [&_th]:p-2 [&_th]:text-left [&_th]:font-medium; }
+}
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.fade { animation: fade .6s ease both; } @keyframes fade { from { opacity: 0; transform: translateY(10px) } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
